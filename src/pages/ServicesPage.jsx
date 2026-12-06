@@ -6,6 +6,7 @@ import { BY_SLUG } from '../lib/site'
 import SplitChars from '../components/SplitChars'
 import Phone from '../components/Phone'
 import NextPage from '../components/NextPage'
+import { SERVICES as OFFERS, servicePath } from '../data/services'
 
 const SERVICES = [
   {
@@ -125,6 +126,12 @@ export default function ServicesPage() {
         <span className="mono" data-scramble>SN·02 · Ce que je construis</span>
         <SplitChars className="h-xl" text="Services" />
         <p className="lede">Du cadrage à la mise en ligne, je prends en charge chaque étape du projet. Un seul interlocuteur, du début à la fin.</p>
+      </section>
+
+      <section className="service-offers wrap" aria-labelledby="offers-title">
+        <h2 className="h-m" id="offers-title">Quelle solution cherchez-vous ?</h2>
+        <p className="lede">Développeur freelance à Dakar, j’accompagne les projets au Sénégal et à distance en Afrique francophone et en France.</p>
+        {OFFERS.map((service) => <Link key={service.slug} to={servicePath(service)}>{service.label}<span aria-hidden="true">→</span></Link>)}
       </section>
 
       <section className="stackcards wrap" aria-label="Services">

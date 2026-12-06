@@ -1,5 +1,6 @@
 // Données dérivées du site. Source de vérité : src/data/projects.js (généré, non modifié ici).
-import { projects } from '../data/projects'
+import { projects } from '../data/projects.js'
+import { serviceFor } from '../data/services.js'
 
 export const PAGES = [
   { path: '/', sn: 'SN·00', name: 'Accueil' },
@@ -74,6 +75,8 @@ export const statusOf = (p) => (p.isLive ? 'En production' : 'Archive')
 
 /** Page courante (numéro + nom) pour un chemin. */
 export function pageFor(pathname) {
+  const service = serviceFor(pathname.replace(/\/+$/, ''))
+  if (service) return { sn: 'SN·02', name: service.label }
   if (pathname.startsWith('/projets/')) {
     const p = BY_SLUG[decodeURIComponent(pathname.split('/')[2] || '')]
     if (p) return { sn: `N°${p.n}`, name: p.name }

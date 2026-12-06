@@ -16,16 +16,9 @@ import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import InsightsPage from './pages/InsightsPage'
-
-const HOME_TITLE = document.title
-
-function applyMeta(pathname) {
-  const pg = pageFor(pathname)
-  document.title = pathname === '/' ? HOME_TITLE : `${pg.name} · Idrissa Kane serial|dev`
-  const url = pathname === '/' ? 'https://ikdev.tech/' : `https://ikdev.tech${pathname}`
-  document.getElementById('canonical-link')?.setAttribute('href', url)
-  document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
-}
+import ServiceDetailPage from './pages/ServiceDetailPage'
+import NotFoundPage from './pages/NotFoundPage'
+import { applyMeta } from './lib/seo'
 
 /**
  * Transitions pilotées par le changement de location (PUSH comme POP) :
@@ -58,6 +51,19 @@ export default function App() {
     startLenis()
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
     return () => stopLenis()
+  }, [])
+
+  /* Mesure des intentions de contact, sans transmettre les messages ni les coordonnées. */
+  useEffect(() => {
+    const trackContact = (event) => {
+      const link = event.target.closest?.('a[href]')
+      if (!link || typeof window.gtag !== 'function') return
+      const url = new URL(link.href, window.location.href)
+      const method = url.hostname === 'wa.me' ? 'whatsapp' : url.protocol === 'mailto:' ? 'email' : null
+      if (method) window.gtag('event', 'contact_click', { contact_method: method, page_path: shownRef.current.pathname })
+    }
+    document.addEventListener('click', trackContact)
+    return () => document.removeEventListener('click', trackContact)
   }, [])
 
   /* Loader : premier chargement seulement */
@@ -144,10 +150,11 @@ export default function App() {
           <Route path="/projets" element={<ProjectsPage />} />
           <Route path="/projets/:slug" element={<ProjectDetailPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
           <Route path="/a-propos" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/insights" element={<InsightsPage />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
     </>

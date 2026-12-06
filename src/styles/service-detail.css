@@ -1,0 +1,25 @@
+.service-hero { padding-block: calc(150px + env(safe-area-inset-top, 0px)) 90px; display: grid; gap: 28px; }
+.service-hero h1 { max-width: 18ch; font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1; overflow-wrap: anywhere; }
+.service-hero .lede { max-width: 65ch; }
+.service-crumbs, .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.service-crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.service-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 100px); align-items: start; }
+.service-copy { display: grid; gap: 48px; }
+.service-copy h2 { margin-bottom: 20px; }
+.service-copy p, .service-scope p, .service-example p, .service-faq p { color: var(--bone-2); max-width: 68ch; }
+.service-scope { padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-m); background: var(--ink-2); display: grid; gap: 24px; }
+.service-scope ul { margin: 0; padding-left: 20px; display: grid; gap: 14px; }
+.service-examples, .service-faq, .service-related, .service-offers { padding-top: clamp(80px, 12vw, 160px); }
+.service-examples > h2, .service-faq > h2, .service-related > h2, .service-offers > h2 { margin-bottom: 36px; }
+.service-example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; }
+.service-example { background: var(--ink-2); padding: 24px; border-radius: var(--radius-m); display: grid; align-content: start; gap: 20px; }
+.service-example img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: top; border-radius: 12px; }
+.service-faq details { background: var(--ink-2); border-radius: 16px; padding: 22px 26px; margin-block: 14px; }
+.service-faq summary { cursor: pointer; font-weight: 600; min-height: 44px; align-content: center; }
+.service-faq details p { margin-top: 18px; }
+.service-related a, .service-offers a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 16px; color: var(--bone-2); }
+.service-related a:hover, .service-offers a:hover { color: var(--bone); text-decoration: underline; text-underline-offset: 5px; }
+.hero__actions { margin-top: 20px; }
+.service-offers { padding-bottom: 40px; }
+@media (max-width: 860px) { .service-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .service-actions .btn { width: 100%; } .service-hero { padding-bottom: 60px; } }

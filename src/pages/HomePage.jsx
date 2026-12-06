@@ -8,6 +8,7 @@ import GlyphCanvas from '../components/GlyphCanvas'
 import Odometer from '../components/Odometer'
 import Phone from '../components/Phone'
 import NextPage from '../components/NextPage'
+import { SERVICES, servicePath } from '../data/services'
 
 const RUN = ['finora360', 'paytrack', 'jeli', 'immoclair', 'emirati-vape', 'esa'].map((s) => BY_SLUG[s]).filter(Boolean)
 const POCKET = ['sunufoot', 'yankee'].map((s) => BY_SLUG[s]).filter(Boolean)
@@ -160,13 +161,16 @@ export default function HomePage() {
               <span className="hero__typed" aria-hidden="true">serial<span className="bar">|</span>dev</span>
               <span className="caret" aria-hidden="true" />
             </p>
-            <p className="lede hero__lede">Développeur full stack. Web, mobile, paiement mobile money. Je conçois, je code et je mets en ligne, projet après projet.</p>
+            <p className="lede hero__lede">Développeur web et mobile à Dakar. Je crée votre site, application ou outil métier, avec paiement mobile money si votre projet en a besoin.</p>
           </div>
         </div>
       </section>
 
       {/* 2 ── Intro */}
       <section className="intro wrap" aria-label="Présentation">
+        <h2 className="h-m">Des solutions digitales pour votre activité</h2>
+        <p className="lede">Basé au Sénégal, j’accompagne aussi vos projets à distance en Afrique francophone et en France. Sites professionnels, applications mobiles et logiciels de gestion : du cadrage à la mise en ligne.</p>
+        <div className="service-actions hero__actions"><Link className="btn btn--solid" to="/contact">Parlons de votre projet</Link><Link className="btn btn--ghost" to="/services">Découvrir les prestations</Link></div>
         <span className="mono" data-scramble>SN·00 · Depuis mes débuts</span>
         <p className="sweep">
           <span className="sr-only">{SWEEP}</span>
@@ -247,6 +251,10 @@ export default function HomePage() {
         <div className="mrow mrow--b" aria-hidden="true">{[...ROW_B, ...ROW_B].map((t, i) => <span key={i}>{t}</span>)}</div>
       </section>
 
+      <section className="service-offers wrap" aria-labelledby="home-offers-title">
+        <h2 className="h-l" id="home-offers-title">Votre projet, votre besoin</h2>
+        {SERVICES.map((service) => <Link key={service.slug} to={servicePath(service)}>{service.label}<span aria-hidden="true">→</span></Link>)}
+      </section>
       <NextPage to="/projets" kicker="Page suivante · SN·01" title="Projets" />
     </div>
   )

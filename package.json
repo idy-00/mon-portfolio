@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.js",
     "lint": "eslint .",
+    "check:seo": "node scripts/check-seo.js",
     "preview": "vite preview",
     "sync-projects": "node scripts/sync-projects.js",
     "sync-projects:fast": "node scripts/sync-projects.js --no-screenshots",
