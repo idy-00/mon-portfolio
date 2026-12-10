@@ -8,7 +8,7 @@ import GlyphCanvas from '../components/GlyphCanvas'
 import Odometer from '../components/Odometer'
 import Phone from '../components/Phone'
 import NextPage from '../components/NextPage'
-import { SERVICES, servicePath } from '../data/services'
+import ServiceExplorer from '../components/ServiceExplorer'
 
 const RUN = ['finora360', 'paytrack', 'jeli', 'immoclair', 'emirati-vape', 'esa'].map((s) => BY_SLUG[s]).filter(Boolean)
 const POCKET = ['sunufoot', 'yankee'].map((s) => BY_SLUG[s]).filter(Boolean)
@@ -251,10 +251,7 @@ export default function HomePage() {
         <div className="mrow mrow--b" aria-hidden="true">{[...ROW_B, ...ROW_B].map((t, i) => <span key={i}>{t}</span>)}</div>
       </section>
 
-      <section className="service-offers wrap" aria-labelledby="home-offers-title">
-        <h2 className="h-l" id="home-offers-title">Votre projet, votre besoin</h2>
-        {SERVICES.map((service) => <Link key={service.slug} to={servicePath(service)}>{service.label}<span aria-hidden="true">→</span></Link>)}
-      </section>
+      <ServiceExplorer />
       <NextPage to="/projets" kicker="Page suivante · SN·01" title="Projets" />
     </div>
   )
