@@ -4,17 +4,44 @@
 // Repos détectés automatiquement mais à ne pas afficher (doublons, anciennes versions)
 export const hiddenRepos = [
   'yash-jewerly', // première version de Čaané (même marque, même cliente)
-  'nalaaris-parfum',
   'glorysmile',
 ]
 
 // Ordre d'affichage : les gros projets d'abord, le reste suit dans l'ordre du tableau
 export const displayOrder = [
   'finora360', 'paytrack', 'jeli', 'sunufoot', 'yankee',
-  'projetinvest', 'immoclair', 'emirati-vape', 'esa', 'certifio',
+  'projetinvest', 'immoclair', 'emirati-vape', 'nalaaris-parfum', 'esa', 'certifio',
 ]
 
 export const manualProjects = [
+  {
+    id: 25,
+    slug: 'nalaaris-parfum',
+    repoName: 'nalaaris-parfum',
+    title: 'Nal’Aaris Perfumes — Catalogue de parfums',
+    category: 'Application Web',
+    year: '2026',
+    role: 'Développeur Full Stack',
+    duration: null,
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GSAP', 'Cloudflare Pages', 'D1', 'R2'],
+    summary:
+      "Site catalogue pour Nal’Aaris Perfumes à Dakar : parfums et huiles parfumées, sélection par humeur et commande préparée sur WhatsApp.",
+    impact:
+      "Un parcours de découverte qui relie l’univers visuel de la marque aux fiches des parfums et à la prise de commande, avec un espace de gestion séparé pour la boutique.",
+    features: [
+      'Catalogue avec recherche et filtres par famille olfactive, marque et catégorie',
+      'Fiches parfums : notes, contenances, disponibilité et sélection personnelle',
+      'Message WhatsApp préparé à partir des produits sélectionnés',
+      'Univers dédié aux huiles parfumées et présentation de la maison',
+      'Interface de gestion : catalogue, stocks et photos, avec Cloudflare D1 et R2',
+      'Pages pré-rendues, aperçus de partage et animations GSAP',
+    ],
+    challenge:
+      "Faire découvrir un catalogue riche sans perdre l’identité de la marque, puis transmettre une sélection claire sur WhatsApp pour finaliser la commande avec la boutique.",
+    link: 'https://github.com/idy-00/nalaaris-parfum',
+    live: 'https://nalaaris-parfum.pages.dev/',
+    screenshot: '/images/nalaaris-screenshot.webp',
+  },
   {
     id: 21,
     slug: 'finora360',
@@ -443,8 +470,8 @@ export const manualProjects = [
     challenge:
       "Éviter qu'une commande soit validée sur la seule foi d'une redirection de paiement : la confirmation ne vient que de la notification serveur authentifiée, et les annulations passent sous verrou pour ne jamais rembourser deux fois.",
     link: 'https://github.com/idy-00/Antigaspi',
-    live: null,
-    screenshot: '/images/jeli-screenshot.png',
+    live: 'https://jeli-web.duckdns.org/',
+    screenshot: '/images/jeli-web-screenshot.webp',
   },
   {
     id: 3,
