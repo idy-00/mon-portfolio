@@ -371,6 +371,36 @@ export const projects = [
     "screenshot": null
   },
   {
+    "id": 26,
+    "slug": "yashba-luxe",
+    "repoName": "yashba-luxe",
+    "title": "Yashba Luxe — Parfums & brumes",
+    "category": "Application Web",
+    "year": "2026",
+    "role": "Développeur Front-End",
+    "duration": null,
+    "stack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "CSS",
+      "GSAP"
+    ],
+    "summary": "Site vitrine et catalogue de Yashba Luxe, marque de parfums et brumes à Dakar : collections femme et homme, coffrets, accessoires et prise de commande sur WhatsApp.",
+    "impact": "Un univers visuel qui présente l’histoire de la marque, les photos des produits et leurs notes olfactives, avec un accès direct à la commande.",
+    "features": [
+      "Collections de parfums femme et homme, brumes, diffuseurs et coffrets",
+      "Présentation des produits avec photos, prix et notes olfactives",
+      "Histoire de la fondatrice et mise en scène de l’identité de la marque",
+      "Animations GSAP et navigation responsive",
+      "Commande et accompagnement sur WhatsApp"
+    ],
+    "challenge": null,
+    "link": "https://github.com/idy-00/yashba-luxe",
+    "live": "https://www.yashbaluxe.com/",
+    "screenshot": "/images/yashba-luxe-screenshot.webp"
+  },
+  {
     "id": 18,
     "slug": "caane-jewelry",
     "repoName": "caane-jewelry",

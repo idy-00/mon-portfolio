@@ -10,7 +10,7 @@ import Phone from '../components/Phone'
 import NextPage from '../components/NextPage'
 import ServiceExplorer from '../components/ServiceExplorer'
 
-const RUN = ['finora360', 'paytrack', 'jeli', 'immoclair', 'emirati-vape', 'esa'].map((s) => BY_SLUG[s]).filter(Boolean)
+const RUN = ['finora360', 'paytrack', 'jeli', 'immoclair', 'emirati-vape', 'esa', 'nalaaris-parfum', 'yashba-luxe'].map((s) => BY_SLUG[s]).filter(Boolean)
 const POCKET = ['sunufoot', 'yankee'].map((s) => BY_SLUG[s]).filter(Boolean)
 const FILTER_LABEL = Object.fromEntries(FILTERS.map((f) => [f.key, f.label]))
 
